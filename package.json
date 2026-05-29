@@ -1,0 +1,42 @@
+{
+  "name": "ishan-dasgupta-portfolio",
+  "version": "1.0.0",
+  "description": "Futuristic 3D animated portfolio — Ishan Dasgupta",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "dev": "npx serve . -p 3000 --cors",
+    "build": "echo 'Static site — no build step required'",
+    "lint": "echo 'Add ESLint / Stylelint as needed'",
+    "deploy:vercel": "vercel --prod",
+    "deploy:netlify": "netlify deploy --prod --dir ."
+  },
+  "keywords": [
+    "portfolio",
+    "data-analyst",
+    "business-analyst",
+    "three.js",
+    "gsap",
+    "cyberpunk",
+    "glassmorphism"
+  ],
+  "author": "Ishan Dasgupta <ishan.dasgupta03012003@gmail.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Ishan-dgt/portfolio-website.git"
+  },
+  "homepage": "https://ishan-dasgupta.vercel.app",
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "browserslist": [
+    "last 2 Chrome versions",
+    "last 2 Firefox versions",
+    "last 2 Safari versions",
+    "last 2 Edge versions"
+  ]
+}

@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishan Dasgupta | Data Analyst · Business Analyst · IT Professional</title>
+<meta name="description" content="Ishan Dasgupta – BCA Graduate, Data Analyst, ML Engineer, and aspiring MBA candidate from Kolkata. Explore my portfolio of data science projects and analytics work.">
+<meta name="keywords" content="Ishan Dasgupta, Data Analyst, Business Analyst, Machine Learning, Power BI, Python, SQL, Kolkata">
+<meta name="author" content="Ishan Dasgupta">
+<meta property="og:title" content="Ishan Dasgupta | Data Analyst · Business Analyst">
+<meta property="og:description" content="BCA graduate with production-grade ML/BI deployments. 98.5% accuracy ML systems, Power BI dashboards, and data pipeline automation.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Exo+2:ital,wght@0,200;0,400;0,500;0,600;0,700;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="styles/main.css">
+<link rel="stylesheet" href="styles/animations.css">
+<link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+
+<!-- CUSTOM CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- SCROLL PROGRESS -->
+<div id="scroll-progress"></div>
+
+<!-- THREE.JS CANVAS -->
+<canvas id="three-canvas"></canvas>
+
+<!-- GRID OVERLAY -->
+<div class="grid-overlay"></div>
+
+<!-- NOISE OVERLAY -->
+<div class="noise-overlay"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <div class="loader-logo">ISHAN<span>.DEV</span></div>
+    <div class="loader-subtitle">DATA · ANALYTICS · INTELLIGENCE</div>
+    <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+    <div class="loader-status">
+      <span class="loader-text">INITIALIZING PORTFOLIO...</span>
+      <span class="loader-pct" id="loader-pct">0%</span>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobile-menu">
+  <span class="mobile-close" id="mobile-close"><i class="fas fa-times"></i></span>
+  <div class="mobile-menu-logo">ISHAN.D</div>
+  <nav class="mobile-nav">
+    <a href="#hero" onclick="closeMobile()"><span>01</span>HOME</a>
+    <a href="#about" onclick="closeMobile()"><span>02</span>ABOUT</a>
+    <a href="#education" onclick="closeMobile()"><span>03</span>EDUCATION</a>
+    <a href="#skills" onclick="closeMobile()"><span>04</span>SKILLS</a>
+    <a href="#projects" onclick="closeMobile()"><span>05</span>PROJECTS</a>
+    <a href="#experience" onclick="closeMobile()"><span>06</span>EXPERIENCE</a>
+    <a href="#contact" onclick="closeMobile()"><span>07</span>CONTACT</a>
+  </nav>
+  <div class="mobile-social">
+    <a href="https://www.linkedin.com/in/ishan-dasgupta-07659a24b/" target="_blank"><i class="fab fa-linkedin"></i></a>
+    <a href="https://github.com/Ishan-dgt" target="_blank"><i class="fab fa-github"></i></a>
+    <a href="mailto:ishan.dasgupta03012003@gmail.com"><i class="fas fa-envelope"></i></a>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-bracket">[</span>ISHAN.D<span class="nav-logo-bracket">]</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about" data-text="ABOUT">ABOUT</a></li>
+    <li><a href="#education" data-text="EDUCATION">EDUCATION</a></li>
+    <li><a href="#skills" data-text="SKILLS">SKILLS</a></li>
+    <li><a href="#projects" data-text="PROJECTS">PROJECTS</a></li>
+    <li><a href="#experience" data-text="EXPERIENCE">EXPERIENCE</a></li>
+    <li><a href="#contact" data-text="CONTACT">CONTACT</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://github.com/Ishan-dgt" class="nav-cta" target="_blank">
+      <i class="fab fa-github"></i> GITHUB
+    </a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-text" data-aos="fade-right">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>AVAILABLE FOR OPPORTUNITIES</span>
+        <div class="hero-badge-ping"></div>
+      </div>
+      <div class="hero-greeting">Hello, World! I'm</div>
+      <h1 class="hero-name">
+        <span class="hero-name-line">ISHAN</span>
+        <span class="hero-name-line hero-name-accent">DASGUPTA</span>
+      </h1>
+      <div class="hero-typed-wrap">
+        <span class="hero-typed-prefix">// </span>
+        <span class="hero-typed" id="typed-text"></span>
+        <span class="hero-cursor">|</span>
+      </div>
+      <div class="hero-tagline">
+        <span class="ht">Data Analytics</span>
+        <span class="sep">◆</span>
+        <span class="ht">Machine Learning</span>
+        <span class="sep">◆</span>
+        <span class="ht">Business Intelligence</span>
+      </div>
+      <p class="hero-desc">
+        BCA graduate with <strong>production-grade ML/BI deployments</strong> and hands-on experience building data pipelines, predictive models, and interactive dashboards. <strong>3 end-to-end deployments</strong> including 98.5% accuracy ML systems.
+      </p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn-primary">
+          <span class="btn-shine"></span>
+          <i class="fas fa-bolt"></i> VIEW PROJECTS
+        </a>
+        <a href="#contact" class="btn-secondary">
+          <i class="fas fa-satellite-dish"></i> CONTACT ME
+        </a>
+      </div>
+      <div class="hero-scroll-cue">
+        <span>SCROLL TO EXPLORE</span>
+        <div class="scroll-line"></div>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="hero-orb-wrap">
+        <div class="hero-orb-core"></div>
+        <div class="hero-orb-ring r1"></div>
+        <div class="hero-orb-ring r2"></div>
+        <div class="hero-orb-ring r3"></div>
+        <div class="hero-center-icon"><i class="fas fa-brain"></i></div>
+        <div class="hero-stats">
+          <div class="hero-stat glass-card">
+            <div class="hero-stat-val">98.5%</div>
+            <div class="hero-stat-label">ML Accuracy</div>
+          </div>
+          <div class="hero-stat glass-card">
+            <div class="hero-stat-val">3+</div>
+            <div class="hero-stat-label">Deployments</div>
+          </div>
+          <div class="hero-stat glass-card">
+            <div class="hero-stat-val">1M+</div>
+            <div class="hero-stat-label">Data Points</div>
+          </div>
+        </div>
+        <div class="hero-orbit-dot d1"></div>
+        <div class="hero-orbit-dot d2"></div>
+        <div class="hero-orbit-dot d3"></div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <div class="scroll-mouse">
+      <div class="scroll-wheel"></div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ========== ABOUT ========== -->
+<section id="about">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-label">01 // ABOUT</div>
+      <div class="section-divider"></div>
+    </div>
+    <h2 class="section-title">Who I <span>Am</span></h2>
+    <div class="about-grid">
+      <div data-aos="fade-right">
+        <div class="glass-card about-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15">
+          <div class="about-avatar-wrap">
+            <div class="about-avatar"><i class="fas fa-user-astronaut"></i></div>
+            <div class="about-avatar-ring"></div>
+          </div>
+          <div class="about-name">Ishan Dasgupta</div>
+          <div class="about-role">Data & Business Analyst</div>
+          <div class="about-details">
+            <div class="about-detail"><i class="fas fa-map-marker-alt"></i><span>Kolkata, West Bengal, India</span></div>
+            <div class="about-detail"><i class="fas fa-graduation-cap"></i><span>BCA — Techno India University</span></div>
+            <div class="about-detail"><i class="fas fa-phone"></i><span>+91 98361 05526</span></div>
+            <div class="about-detail"><i class="fas fa-envelope"></i><span>ishan.dasgupta03012003@gmail.com</span></div>
+            <div class="about-detail"><i class="fas fa-language"></i><span>English · Bengali · Hindi</span></div>
+          </div>
+          <div class="about-card-glow"></div>
+        </div>
+      </div>
+      <div class="about-content" data-aos="fade-left">
+        <h3>Building Data-Driven Solutions</h3>
+        <p>I'm a <strong>BCA graduate</strong> with a strong foundation in data science, machine learning, and business intelligence. My work spans from building <strong>production-grade ML systems</strong> with FastAPI deployment to crafting interactive Power BI dashboards that drive real business decisions.</p>
+        <p>With experience at <strong>Infotact Solutions</strong> as a Data Analytics Intern, I've worked with 200,000+ record SQL databases, automated reporting pipelines, and delivered dashboards that cut report turnaround from 2 days to same-day.</p>
+        <p>I'm passionate about the intersection of <strong>data science and business strategy</strong> — turning raw data into clear insights, building tools that scale, and communicating findings that actually move the needle. Long-term, I'm preparing for an <strong>MBA journey</strong> to combine technical expertise with strategic leadership.</p>
+        <div class="about-counters">
+          <div class="about-counter">
+            <div class="about-counter-val" data-target="3" data-suffix="">0</div>
+            <div class="about-counter-label">Production<br>Deployments</div>
+          </div>
+          <div class="about-counter">
+            <div class="about-counter-val" data-target="5" data-suffix="+">0</div>
+            <div class="about-counter-label">Certifications<br>Earned</div>
+          </div>
+          <div class="about-counter">
+            <div class="about-counter-val" data-target="18" data-suffix="%">0</div>
+            <div class="about-counter-label">Reporting Error<br>Reduction</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ========== EDUCATION ========== -->
+<section id="education">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-label">02 // EDUCATION</div>
+      <div class="section-divider"></div>
+    </div>
+    <h2 class="section-title">Academic <span>Journey</span></h2>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <div class="timeline-dot-inner"></div>
+          <div class="timeline-dot-pulse"></div>
+        </div>
+        <div class="timeline-year">AUG 2022 — JUL 2025</div>
+        <div class="glass-card timeline-card" data-tilt data-tilt-max="5">
+          <div class="timeline-icon"><i class="fas fa-university"></i></div>
+          <div class="timeline-degree">Bachelor of Computer Application (BCA)</div>
+          <div class="timeline-school"><i class="fas fa-map-pin"></i>Techno India University, Kolkata</div>
+          <div class="timeline-stream"><i class="fas fa-code"></i>Computer Science · Software Development · Data Systems</div>
+          <div class="timeline-tags">
+            <span>Data Science</span><span>ML</span><span>Databases</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <div class="timeline-dot-inner"></div>
+          <div class="timeline-dot-pulse"></div>
+        </div>
+        <div class="timeline-year">APR 2021 — JUL 2022</div>
+        <div class="glass-card timeline-card" data-tilt data-tilt-max="5">
+          <div class="timeline-icon"><i class="fas fa-school"></i></div>
+          <div class="timeline-degree">Higher Secondary Certificate — 12th (CBSE)</div>
+          <div class="timeline-school"><i class="fas fa-map-pin"></i>B.D.M. International School, Kolkata</div>
+          <div class="timeline-stream"><i class="fas fa-chart-bar"></i>Commerce Stream</div>
+          <div class="timeline-tags">
+            <span>Commerce</span><span>Economics</span><span>Business Studies</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot">
+          <div class="timeline-dot-inner"></div>
+          <div class="timeline-dot-pulse"></div>
+        </div>
+        <div class="timeline-year">APR 2019 — JUL 2020</div>
+        <div class="glass-card timeline-card" data-tilt data-tilt-max="5">
+          <div class="timeline-icon"><i class="fas fa-book-open"></i></div>
+          <div class="timeline-degree">Secondary Certificate — 10th (CBSE)</div>
+          <div class="timeline-school"><i class="fas fa-map-pin"></i>B.D.M. International School, Kolkata</div>
+          <div class="timeline-stream"><i class="fas fa-book"></i>General Studies</div>
+          <div class="timeline-tags">
+            <span>Science</span><span>Maths</span><span>Social Studies</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ========== SKILLS ========== -->
+<section id="skills">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-label">03 // SKILLS</div>
+      <div class="section-divider"></div>
+    </div>
+    <h2 class="section-title">Technical <span>Arsenal</span></h2>
+    <div class="skills-grid">
+
+      <div class="glass-card skill-category" data-tilt data-tilt-max="6" data-aos="fade-up">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon cyan"><i class="fas fa-database"></i></div>
+          <div class="skill-cat-title">DATA & QUERY</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">SQL (JOINs, Subqueries, Aggregations)</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-cyan" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Python (Pandas, NumPy)</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-cyan" data-width="92"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Excel (Power Query, Pivot)</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-cyan" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">R Programming</span><span class="skill-pct">72%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-cyan" data-width="72"></div></div>
+        </div>
+      </div>
+
+      <div class="glass-card skill-category" data-tilt data-tilt-max="6" data-aos="fade-up" data-aos-delay="100">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon purple"><i class="fas fa-chart-bar"></i></div>
+          <div class="skill-cat-title">BI & VISUALISATION</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Power BI (DAX, RLS)</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-purple" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Tableau (TabPy)</span><span class="skill-pct">78%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-purple" data-width="78"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Matplotlib / Seaborn</span><span class="skill-pct">87%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-purple" data-width="87"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Plotly / Streamlit Dashboards</span><span class="skill-pct">85%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-purple" data-width="85"></div></div>
+        </div>
+      </div>
+
+      <div class="glass-card skill-category" data-tilt data-tilt-max="6" data-aos="fade-up" data-aos-delay="200">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon pink"><i class="fas fa-brain"></i></div>
+          <div class="skill-cat-title">ANALYTICS & MODELLING</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Predictive Analytics (XGBoost)</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-pink" data-width="88"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Statistical Analysis & EDA</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-pink" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Time-Series Forecasting (ARIMA)</span><span class="skill-pct">80%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-pink" data-width="80"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Data Cleaning & Pipeline Automation</span><span class="skill-pct">92%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-pink" data-width="92"></div></div>
+        </div>
+      </div>
+
+      <div class="glass-card skill-category" data-tilt data-tilt-max="6" data-aos="fade-up" data-aos-delay="300">
+        <div class="skill-cat-header">
+          <div class="skill-cat-icon gold"><i class="fas fa-cogs"></i></div>
+          <div class="skill-cat-title">TOOLS & PLATFORMS</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">AWS (S3, QuickSight, Lambda)</span><span class="skill-pct">74%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-gold" data-width="74"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Git / GitHub</span><span class="skill-pct">84%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-gold" data-width="84"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">Jupyter / VS Code / MS Office</span><span class="skill-pct">90%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-gold" data-width="90"></div></div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-header"><span class="skill-name">KPI Reporting & Ad-hoc Analysis</span><span class="skill-pct">88%</span></div>
+          <div class="skill-bar-bg"><div class="skill-bar bar-gold" data-width="88"></div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="skills-tags" data-aos="fade-up">
+      <div class="skills-tags-title">// CORE DATA ANALYST TOOLKIT</div>
+      <div class="tags-wrap">
+        <span class="skill-tag">Data Wrangling</span>
+        <span class="skill-tag">Exploratory Data Analysis</span>
+        <span class="skill-tag">Data Storytelling</span>
+        <span class="skill-tag">KPI Dashboards</span>
+        <span class="skill-tag">Business Reporting</span>
+        <span class="skill-tag purple">A/B Testing</span>
+        <span class="skill-tag purple">Cohort Analysis</span>
+        <span class="skill-tag purple">Funnel Analysis</span>
+        <span class="skill-tag">Anomaly Detection</span>
+        <span class="skill-tag">Segmentation / Clustering</span>
+        <span class="skill-tag">SHAP Explainability</span>
+        <span class="skill-tag purple">Prophet Forecasting</span>
+        <span class="skill-tag purple">Power Query / DAX</span>
+        <span class="skill-tag">Pivot Tables</span>
+        <span class="skill-tag">Data Quality & QA</span>
+        <span class="skill-tag purple">SQL Optimisation</span>
+        <span class="skill-tag">Scikit-learn</span>
+        <span class="skill-tag purple">AWS QuickSight</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ========== PROJECTS ========== -->
+<section id="projects">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-label">04 // PROJECTS</div>
+      <div class="section-divider"></div>
+    </div>
+    <h2 class="section-title">Featured <span>Work</span></h2>
+    <div class="projects-grid">
+
+      <div class="glass-card project-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15" data-aos="fade-up">
+        <div class="project-glow-line cyan"></div>
+        <div class="project-header">
+          <div class="project-number">01</div>
+          <div class="project-icon cyan"><i class="fas fa-users-slash"></i></div>
+          <div class="project-meta">
+            <div class="project-title">Customer Churn Prediction System</div>
+            <div class="project-type">ML · Deployment · Analytics</div>
+          </div>
+        </div>
+        <div class="project-desc">End-to-end ML system analysing 10,000 customers & 545,000+ transactions. XGBoost with SHAP explainability deployed via FastAPI REST API with automated alert pipelines and drift-detection retraining.</div>
+        <div class="project-stats">
+          <span class="project-stat-badge badge-cyan"><i class="fas fa-bullseye"></i> 98.5% Accuracy</span>
+          <span class="project-stat-badge badge-purple"><i class="fas fa-chart-line"></i> 99.67% AUC-ROC</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">XGBoost</span><span class="tech-tag">SHAP</span>
+          <span class="tech-tag">FastAPI</span><span class="tech-tag">Power BI</span><span class="tech-tag">Docker</span><span class="tech-tag">SQL</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Ishan-dgt" target="_blank" class="project-link"><i class="fab fa-github"></i> VIEW CODE</a>
+        </div>
+      </div>
+
+      <div class="glass-card project-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15" data-aos="fade-up" data-aos-delay="100">
+        <div class="project-glow-line purple"></div>
+        <div class="project-header">
+          <div class="project-number">02</div>
+          <div class="project-icon purple"><i class="fas fa-film"></i></div>
+          <div class="project-meta">
+            <div class="project-title">Production Recommendation Engine</div>
+            <div class="project-type">Hybrid ML · AWS · CI/CD</div>
+          </div>
+        </div>
+        <div class="project-desc">Hybrid recommender on MovieLens 1M fusing Item-Item CF, TF-IDF content-based, and SVD Matrix Factorization. Production deployed on AWS ECS with Redis caching, XAI explainability, and CI/CD via GitHub Actions.</div>
+        <div class="project-stats">
+          <span class="project-stat-badge badge-purple"><i class="fas fa-wave-square"></i> RMSE 0.871</span>
+          <span class="project-stat-badge badge-cyan"><i class="fas fa-percentage"></i> 74.3% Coverage</span>
+          <span class="project-stat-badge badge-pink"><i class="fas fa-trophy"></i> NDCG@10 0.387</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Scikit-learn</span><span class="tech-tag">Surprise</span><span class="tech-tag">FastAPI</span>
+          <span class="tech-tag">Redis</span><span class="tech-tag">AWS ECS</span><span class="tech-tag">Streamlit</span><span class="tech-tag">Docker</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Ishan-dgt" target="_blank" class="project-link"><i class="fab fa-github"></i> VIEW CODE</a>
+        </div>
+      </div>
+
+      <div class="glass-card project-card" data-tilt data-tilt-max="8" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.15" data-aos="fade-up" data-aos-delay="200">
+        <div class="project-glow-line pink"></div>
+        <div class="project-header">
+          <div class="project-number">03</div>
+          <div class="project-icon pink"><i class="fas fa-wallet"></i></div>
+          <div class="project-meta">
+            <div class="project-title">AI Personal Finance Advisor</div>
+            <div class="project-type">NLP · Forecasting · Dashboard</div>
+          </div>
+        </div>
+        <div class="project-desc">4-ML-model system on 1,425+ transactions: NLP classifier for categorisation, K-Means profiling, ARIMA forecasting, and Isolation Forest fraud detection. 6-page Streamlit dashboard with AI chatbot and budget planner.</div>
+        <div class="project-stats">
+          <span class="project-stat-badge badge-pink"><i class="fas fa-robot"></i> 91.6% NLP Accuracy</span>
+          <span class="project-stat-badge badge-cyan"><i class="fas fa-comments"></i> 9-Intent Chatbot</span>
+        </div>
+        <div class="project-tech">
+          <span class="tech-tag">Python</span><span class="tech-tag">ARIMA</span><span class="tech-tag">TF-IDF</span>
+          <span class="tech-tag">Isolation Forest</span><span class="tech-tag">NLP</span><span class="tech-tag">Streamlit</span>
+        </div>
+        <div class="project-links">
+          <a href="https://github.com/Ishan-dgt" target="_blank" class="project-link"><i class="fab fa-github"></i> VIEW CODE</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ========== EXPERIENCE ========== -->
+<section id="experience">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-label">05 // EXPERIENCE</div>
+      <div class="section-divider"></div>
+    </div>
+    <h2 class="section-title">Professional <span>Experience</span></h2>
+    <div class="exp-wrap">
+
+      <div class="glass-card exp-card" data-tilt data-tilt-max="4" data-aos="fade-up">
+        <div class="exp-accent-bar"></div>
+        <div class="exp-header">
+          <div class="exp-left">
+            <div class="exp-icon"><i class="fas fa-chart-network"></i></div>
+            <div>
+              <div class="exp-role">Data Analytics Intern</div>
+              <div class="exp-company"><i class="fas fa-building"></i> Infotact Solutions &nbsp;·&nbsp; Kolkata, India</div>
+            </div>
+          </div>
+          <div class="exp-date">NOV 2025 – JAN 2026</div>
+        </div>
+        <ul class="exp-list">
+          <li>Monitored and QA'd SQL databases of <strong>200,000+ records</strong>; resolved 340+ data-entry errors, reducing reporting inaccuracies by <strong>~18% month-on-month</strong> using Python (Pandas) automation scripts that cut manual review time by <strong>60%</strong>.</li>
+          <li>Built <strong>3 Power BI / Excel dashboards</strong> tracking KPIs across sales, logistics, and finance verticals; delivered ad-hoc SQL reports (JOINs, subqueries, aggregations), cutting turnaround from <strong>2 days to same-day</strong>.</li>
+        </ul>
+        <div class="exp-tags">
+          <span>SQL</span><span>Python</span><span>Pandas</span><span>Power BI</span><span>Excel</span><span>KPI Reporting</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="neon-divider"></div>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact">
+  <div class="container">
+    <div class="section-eyebrow">
+      <div class="section-label">06 // CONTACT</div>
+      <div class="section-divider"></div>
+    </div>
+    <h2 class="section-title">Get In <span>Touch</span></h2>
+    <div class="contact-grid">
+      <div class="contact-info" data-aos="fade-right">
+        <h3>Let's Work Together</h3>
+        <p>Open to full-time opportunities in Data Analytics, Business Intelligence, and entry-level Data Science roles. Also available for freelance analytics projects and consulting engagements.</p>
+        <div class="contact-links">
+          <a href="tel:+919836105526" class="contact-link-item">
+            <div class="contact-link-icon cli-cyan">
+              <img src="https://cdn-icons-png.flaticon.com/512/159/159832.png" alt="Phone" width="22" height="22">
+            </div>
+            <div class="contact-link-text"><span>PHONE</span><strong>+91 98361 05526</strong></div>
+            <i class="fas fa-arrow-right contact-link-arrow"></i>
+          </a>
+          <a href="mailto:ishan.dasgupta03012003@gmail.com" class="contact-link-item">
+            <div class="contact-link-icon cli-purple">
+              <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" width="22" height="22">
+            </div>
+            <div class="contact-link-text"><span>EMAIL</span><strong>ishan.dasgupta03012003@gmail.com</strong></div>
+            <i class="fas fa-arrow-right contact-link-arrow"></i>
+          </a>
+          <a href="https://wa.me/919836105526" class="contact-link-item" target="_blank" rel="noopener">
+            <div class="contact-link-icon cli-green">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="24" height="24">
+            </div>
+            <div class="contact-link-text"><span>WHATSAPP</span><strong>+91 98361 05526</strong></div>
+            <i class="fas fa-arrow-right contact-link-arrow"></i>
+          </a>
+          <a href="https://www.linkedin.com/in/ishan-dasgupta-07659a24b/" class="contact-link-item" target="_blank" rel="noopener">
+            <div class="contact-link-icon cli-blue">
+              <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" width="24" height="24">
+            </div>
+            <div class="contact-link-text"><span>LINKEDIN</span><strong>ishan-dasgupta-07659a24b</strong></div>
+            <i class="fas fa-arrow-right contact-link-arrow"></i>
+          </a>
+        </div>
+      </div>
+      <div data-aos="fade-left">
+        <div class="glass-card contact-form-wrap">
+          <div class="form-title">
+            <i class="fas fa-terminal"></i> Send a Message
+          </div>
+          <form id="contact-form" onsubmit="submitForm(event)" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-name">YOUR NAME</label>
+                <input type="text" class="form-input" id="f-name" placeholder="John Doe" required autocomplete="name">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-email">YOUR EMAIL</label>
+                <input type="email" class="form-input" id="f-email" placeholder="john@example.com" required autocomplete="email">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-subject">SUBJECT</label>
+              <input type="text" class="form-input" id="f-subject" placeholder="Job Opportunity / Collaboration...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-message">MESSAGE</label>
+              <textarea class="form-textarea" id="f-message" placeholder="Tell me about the opportunity..." required></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              <span class="btn-shine"></span>
+              <i class="fas fa-paper-plane"></i> SEND MESSAGE
+            </button>
+            <div class="form-msg" id="form-msg" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOCIAL ========== -->
+<section id="social">
+  <div class="container">
+    <div class="social-title">// CONNECT WITH ME</div>
+    <div class="social-icons">
+      <a href="https://www.linkedin.com/in/ishan-dasgupta-07659a24b/" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="LinkedIn" width="28" height="28">
+        <div class="social-tooltip">LINKEDIN</div>
+      </a>
+      <a href="https://github.com/Ishan-dgt" target="_blank" rel="noopener" class="social-icon" aria-label="GitHub">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" width="28" height="28" style="filter:invert(1)">
+        <div class="social-tooltip">GITHUB</div>
+      </a>
+      <a href="https://www.instagram.com/_just_another_explorer_/" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram" width="28" height="28">
+        <div class="social-tooltip">INSTAGRAM</div>
+      </a>
+      <a href="https://www.facebook.com/ishan.dasgupta.355579" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
+        <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/facebook/facebook-original.svg" alt="Facebook" width="28" height="28">
+        <div class="social-tooltip">FACEBOOK</div>
+      </a>
+      <a href="https://wa.me/919836105526" target="_blank" rel="noopener" class="social-icon" aria-label="WhatsApp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" width="28" height="28">
+        <div class="social-tooltip">WHATSAPP</div>
+      </a>
+      <a href="mailto:ishan.dasgupta03012003@gmail.com" class="social-icon" aria-label="Email">
+        <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Email" width="28" height="28" style="filter:hue-rotate(200deg) saturate(2) brightness(1.5)">
+        <div class="social-tooltip">EMAIL</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">ISHAN<span>.DEV</span></div>
+    <div class="footer-copy">© 2025 Ishan Dasgupta &nbsp;·&nbsp; Crafted with <span>♥</span> in Kolkata</div>
+    <ul class="footer-links">
+      <li><a href="#hero">HOME</a></li>
+      <li><a href="#projects">PROJECTS</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- BACK TO TOP -->
+<button id="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+  <i class="fas fa-chevron-up"></i>
+</button>
+
+<!-- SCRIPTS -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+<script src="scripts/three-bg.js"></script>
+<script src="scripts/cursor.js"></script>
+<script src="scripts/animations.js"></script>
+<script src="scripts/main.js"></script>
+</body>
+</html>
